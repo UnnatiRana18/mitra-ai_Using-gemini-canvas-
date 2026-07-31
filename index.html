@@ -281,7 +281,14 @@
                             <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-slate-950 rounded-full"></span>
                         </div>
                         <div>
-                            <div class="flex items-center gap-2">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                Mitra AI Companion
+                            </h3>
+                            <p class="text-xs text-slate-400">Always here to listen & talk • Safe Emotional Haven</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
                         <button onclick="openApiKeyModal()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-serene-300 hover:bg-serene-500/20 border border-serene-500/30 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-key"></i> Key Settings
                         </button>
@@ -306,7 +313,7 @@
                 </div>
 
                 <!-- Quick Conversation Starter Pills -->
-                <div class="px-4 py-2 bg-slate-950/50 border-t border-white/5 flex items-center gap-2 overflow-x-auto text-xs text-slate-400">
+                <div class="px-4 py-2.5 bg-slate-950/50 border-t border-white/5 flex items-center gap-2 overflow-x-auto text-xs text-slate-400">
                     <span class="shrink-0 text-[11px] font-medium text-slate-500">Quick Prompts:</span>
                     <button onclick="sendQuickPrompt('I am feeling a bit overwhelmed and stressed right now.')" class="glass-pill px-3 py-1 rounded-full shrink-0 text-slate-300">"I am feeling overwhelmed right now"</button>
                     <button onclick="sendQuickPrompt('Can you guide me through a short grounding exercise?')" class="glass-pill px-3 py-1 rounded-full shrink-0 text-slate-300">"Guide me through a grounding exercise"</button>
@@ -333,7 +340,7 @@
                             <i class="fa-solid fa-paper-plane text-sm"></i>
                         </button>
                     </form>
-                    <div class="flex justify-between items-center mt-2 px-1 text-[11px] text-slate-500">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-2 px-1 text-[11px] text-slate-500 gap-1">
                         <span>Press Enter to send • Shift+Enter for new line</span>
                         <span>Mitra provides compassionate listening, not clinical diagnosis.</span>
                     </div>
@@ -924,9 +931,9 @@ Guiding Principles:
 
             // Supported standard model endpoints to try in order
             const candidateModels = [
-                'gemini-2.5-flash',
+                'gemini-1.5-flash',
                 'gemini-2.0-flash',
-                'gemini-1.5-flash'
+                'gemini-1.5-pro'
             ];
 
             chatHistory.push({ role: 'user', parts: [{ text: message }] });
@@ -956,6 +963,7 @@ Guiding Principles:
                         break;
                     } else if (data?.error?.message) {
                         lastErrorMsg = data.error.message;
+                        console.warn(`Gemini API Error (${model}):`, data.error.message);
                     }
                 } catch (err) {
                     console.warn(`Model ${model} failed, trying next...`, err);
@@ -970,8 +978,8 @@ Guiding Principles:
             } else {
                 // Remove unanswered message from history to keep state consistent
                 chatHistory.pop();
-                if (lastErrorMsg.toLowerCase().includes('key') || lastErrorMsg.toLowerCase().includes('auth')) {
-                    appendChatMessage('mitra', "⚠️ **Authentication Issue:** Your API key appears to be invalid or restricted. Please click **Key Settings** above and verify your key from [Google AI Studio](https://aistudio.google.com/app/apikey).");
+                if (lastErrorMsg) {
+                    appendChatMessage('mitra', `⚠️ **API Error Details:** ${escapeHtml(lastErrorMsg)}\n\nPlease click **Key Settings** above and verify your key from [Google AI Studio](https://aistudio.google.com/app/apikey).`);
                 } else {
                     appendChatMessage('mitra', "I am right here with you, but I had trouble reaching the AI service right now. Please check your internet connection or verify your API Key settings.");
                 }
