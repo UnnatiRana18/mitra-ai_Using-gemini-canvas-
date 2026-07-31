@@ -18,9 +18,9 @@ export default async function handler(req, res) {
 
   // Supported model endpoints to attempt in sequence
   const candidateModels = [
+    'gemini-3-flash-preview',
     'gemini-2.5-flash',
-    'gemini-2.0-flash',
-    'gemini-1.5-flash'
+    'gemini-2.0-flash'
   ];
 
   let lastError = null;
