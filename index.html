@@ -162,9 +162,6 @@
                 <a href="#games" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">Decompression</a>
                 <a href="#soundscapes" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">Soundscapes</a>
                 <a href="#mood" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">Mood Journal</a>
-                <button onclick="openApiKeyModal()" class="px-4 py-1.5 rounded-full bg-serene-500/20 text-serene-300 hover:bg-serene-500/30 border border-serene-500/30 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-key"></i> <span id="navKeyStatus">Key / Settings</span>
-                </button>
             </div>
         </div>
     </nav>
@@ -257,9 +254,6 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <button onclick="openApiKeyModal()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-serene-300 hover:bg-serene-500/20 border border-serene-500/30 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-key"></i> Optional Key
-                        </button>
                         <button onclick="clearChatHistory()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-slate-300 hover:text-rose-300 hover:bg-rose-500/10 border border-white/10 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-trash-can text-slate-400"></i> Clear Chat
                         </button>
@@ -740,7 +734,6 @@
             const canvas = document.getElementById('bgCanvas');
             const ctx = canvas.getContext('2d');
             let width, height;
-            let particles = [];
 
             function resize() {
                 width = canvas.width = window.innerWidth;
@@ -749,49 +742,94 @@
             window.addEventListener('resize', resize);
             resize();
 
-            const particleCount = Math.min(Math.floor(width / 22), 45);
-            for (let i = 0; i < particleCount; i++) {
-                particles.push({
+            // Create organic flowing smoke puffs
+            const smokeCount = 20;
+            const smokePuffs = [];
+            const colors = [
+                { r: 45, g: 176, b: 155 }, // Serene teal
+                { r: 99, g: 102, b: 241 }, // Indigo
+                { r: 20, g: 184, b: 166 }, // Cyan
+                { r: 168, g: 85, b: 247 }  // Soft violet
+            ];
+
+            for (let i = 0; i < smokeCount; i++) {
+                smokePuffs.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    radius: Math.random() * 2 + 0.8,
-                    vx: (Math.random() - 0.5) * 0.25,
-                    vy: (Math.random() - 0.5) * 0.25,
-                    alpha: Math.random() * 0.4 + 0.15
+                    radius: Math.random() * 240 + 130,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -Math.random() * 0.25 - 0.1, // Slow upward mist drift
+                    baseAlpha: Math.random() * 0.08 + 0.03,
+                    pulseOffset: Math.random() * Math.PI * 2,
+                    color: colors[Math.floor(Math.random() * colors.length)]
                 });
             }
 
+            // Floating glowing stardust wisps
+            const wispCount = 30;
+            const wisps = [];
+            for (let i = 0; i < wispCount; i++) {
+                wisps.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2 + 1,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    alpha: Math.random() * 0.4 + 0.2,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            let time = 0;
             function animate() {
                 ctx.clearRect(0, 0, width, height);
+                time += 0.008;
 
-                for (let i = 0; i < particles.length; i++) {
-                    let p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
+                // Render flowing ethereal smoke plumes
+                for (let i = 0; i < smokePuffs.length; i++) {
+                    let p = smokePuffs[i];
+                    p.x += p.vx + Math.sin(time + p.pulseOffset) * 0.4;
+                    p.y += p.vy + Math.cos(time * 0.6 + p.pulseOffset) * 0.25;
 
-                    if (p.x < 0 || p.x > width) p.vx *= -1;
-                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                    if (p.y + p.radius < -50) p.y = height + p.radius;
+                    if (p.x - p.radius > width + 50) p.x = -p.radius;
+                    if (p.x + p.radius < -50) p.x = width + p.radius;
 
+                    let currentAlpha = p.baseAlpha + Math.sin(time * 2 + p.pulseOffset) * 0.025;
+                    if (currentAlpha < 0) currentAlpha = 0;
+
+                    let grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+                    grad.addColorStop(0, `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${currentAlpha * 1.2})`);
+                    grad.addColorStop(0.5, `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${currentAlpha * 0.4})`);
+                    grad.addColorStop(1, `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, 0)`);
+
+                    ctx.save();
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(92, 207, 189, ${p.alpha})`;
-                    ctx.shadowBlur = 8;
-                    ctx.shadowColor = '#5ccfbd';
+                    ctx.fillStyle = grad;
                     ctx.fill();
-
-                    for (let j = i + 1; j < particles.length; j++) {
-                        let p2 = particles[j];
-                        let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (dist < 130) {
-                            ctx.beginPath();
-                            ctx.moveTo(p.x, p.y);
-                            ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(129, 140, 248, ${0.1 * (1 - dist / 130)})`;
-                            ctx.lineWidth = 0.6;
-                            ctx.stroke();
-                        }
-                    }
+                    ctx.restore();
                 }
+
+                // Render glowing wisps drifting in the mist
+                for (let i = 0; i < wisps.length; i++) {
+                    let w = wisps[i];
+                    w.x += w.vx + Math.sin(time + i) * 0.2;
+                    w.y += w.vy + Math.cos(time + i) * 0.2;
+
+                    if (w.x < 0) w.x = width;
+                    if (w.x > width) w.x = 0;
+                    if (w.y < 0) w.y = height;
+                    if (w.y > height) w.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(w.x, w.y, w.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${w.color.r}, ${w.color.g}, ${w.color.b}, ${w.alpha})`;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = `rgb(${w.color.r}, ${w.color.g}, ${w.color.b})`;
+                    ctx.fill();
+                }
+
                 requestAnimationFrame(animate);
             }
             animate();
@@ -861,7 +899,7 @@ Guiding Principles:
             if (!aiReply) {
                 const localKey = getActiveApiKey();
                 if (localKey) {
-                    const candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+                    const candidateModels = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.0-flash'];
                     for (const model of candidateModels) {
                         try {
                             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${localKey}`;
