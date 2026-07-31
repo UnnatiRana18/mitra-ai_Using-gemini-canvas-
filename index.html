@@ -187,6 +187,9 @@
                 <a href="#games" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">Decompression</a>
                 <a href="#soundscapes" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">Soundscapes</a>
                 <a href="#mood" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">Mood Journal</a>
+                <button onclick="openApiKeyModal()" class="px-4 py-1.5 rounded-full bg-serene-500/20 text-serene-300 hover:bg-serene-500/30 border border-serene-500/30 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-key"></i> <span id="navKeyStatus">API Key</span>
+                </button>
             </div>
         </div>
     </nav>
@@ -279,14 +282,9 @@
                         </div>
                         <div>
                             <div class="flex items-center gap-2">
-                                <h3 class="text-base font-bold text-white">Mitra AI Companion</h3>
-                                <span class="px-2 py-0.5 text-[10px] font-semibold bg-serene-500/20 text-serene-300 border border-serene-500/30 rounded-full">Active</span>
-                            </div>
-                            <p class="text-xs text-slate-400">Always here to listen & talk • Powered by Gemini 3 Flash</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2">
+                        <button onclick="openApiKeyModal()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-serene-300 hover:bg-serene-500/20 border border-serene-500/30 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-key"></i> Key Settings
+                        </button>
                         <button onclick="clearChatHistory()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-slate-300 hover:text-rose-300 hover:bg-rose-500/10 border border-white/10 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-trash-can text-slate-400"></i> Clear Chat
                         </button>
@@ -713,11 +711,88 @@
         <span id="toastMsg">Action completed</span>
     </div>
 
+    <!-- API Key Modal -->
+    <div id="apiKeyModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-md w-full rounded-3xl p-6 border border-serene-500/30 space-y-4 shadow-2xl relative">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 text-serene-300 font-bold text-base">
+                    <i class="fa-solid fa-key"></i>
+                    <span>Set Google Gemini API Key</span>
+                </div>
+                <button onclick="closeApiKeyModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                To connect Mitra with Gemini AI on GitHub Pages or custom domains, enter your free API key from Google AI Studio. It will be stored safely in your local browser storage.
+            </p>
+            <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">Gemini API Key:</label>
+                <input type="password" id="modalApiKeyInput" placeholder="AIzaSy..." class="w-full glass-input rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none">
+            </div>
+            <div class="flex items-center justify-between pt-2">
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-xs text-serene-400 hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Get Free Key
+                </a>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearStoredApiKey()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-rose-300 hover:bg-rose-500/10 transition">Remove Key</button>
+                    <button onclick="saveApiKeyFromModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-serene-400 to-serene-600 text-slate-950 font-bold text-xs transition">Save Key</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // State Management
-        const GEMINI_API_KEY = "AQ.Ab8RN6LkhB7uP4aswHFaxYPUEa11uwiZXLfuCnfOsIg-kTtCVA";
+        const GEMINI_API_KEY = ""; // Optional fallback key string
         let chatHistory = [];
         let currentSelectedMood = null;
+
+        // Retrieve active API Key from localStorage or constant
+        function getActiveApiKey() {
+            const stored = localStorage.getItem('mitra_gemini_api_key');
+            return stored ? stored.trim() : GEMINI_API_KEY;
+        }
+
+        // Modal Controls
+        function openApiKeyModal() {
+            const key = getActiveApiKey();
+            document.getElementById('modalApiKeyInput').value = key || '';
+            document.getElementById('apiKeyModal').classList.remove('hidden');
+        }
+
+        function closeApiKeyModal() {
+            document.getElementById('apiKeyModal').classList.add('hidden');
+        }
+
+        function saveApiKeyFromModal() {
+            const inputVal = document.getElementById('modalApiKeyInput').value.trim();
+            if (inputVal) {
+                localStorage.setItem('mitra_gemini_api_key', inputVal);
+                showToast('API Key saved to local browser storage!');
+            } else {
+                localStorage.removeItem('mitra_gemini_api_key');
+                showToast('API Key cleared.');
+            }
+            updateApiKeyUI();
+            closeApiKeyModal();
+        }
+
+        function clearStoredApiKey() {
+            localStorage.removeItem('mitra_gemini_api_key');
+            document.getElementById('modalApiKeyInput').value = '';
+            updateApiKeyUI();
+            showToast('API Key removed.');
+            closeApiKeyModal();
+        }
+
+        function updateApiKeyUI() {
+            const statusEl = document.getElementById('navKeyStatus');
+            const key = getActiveApiKey();
+            if (statusEl) {
+                statusEl.textContent = key ? "Key Set ✓" : "API Key";
+            }
+        }
 
         // Initialize on Load
         window.addEventListener('DOMContentLoaded', () => {
@@ -728,6 +803,7 @@
             initDoodleCanvas();
             initBreathingTimer();
             renderMoodHistory();
+            updateApiKeyUI();
         });
 
         // Toast Message Utility
@@ -828,6 +904,15 @@ Guiding Principles:
             const message = inputEl.value.trim();
             if (!message) return;
 
+            const activeKey = getActiveApiKey();
+            if (!activeKey) {
+                appendChatMessage('user', message);
+                inputEl.value = '';
+                appendChatMessage('mitra', "🔑 **API Key Required:** To chat on GitHub Pages or custom domains, please click **'Key Settings'** or **'API Key'** in the top bar and enter your free key from [Google AI Studio](https://aistudio.google.com/app/apikey).");
+                openApiKeyModal();
+                return;
+            }
+
             appendChatMessage('user', message);
             inputEl.value = '';
 
@@ -837,44 +922,65 @@ Guiding Principles:
             const chatWindow = document.getElementById('chatWindow');
             chatWindow.scrollTop = chatWindow.scrollHeight;
 
-            try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
+            // Supported standard model endpoints to try in order
+            const candidateModels = [
+                'gemini-2.5-flash',
+                'gemini-2.0-flash',
+                'gemini-1.5-flash'
+            ];
 
-                chatHistory.push({ role: 'user', parts: [{ text: message }] });
+            chatHistory.push({ role: 'user', parts: [{ text: message }] });
 
-                const payload = {
-                    contents: chatHistory,
-                    systemInstruction: {
-                        parts: [{ text: SYSTEM_PROMPT }]
-                    }
-                };
-
-                const response = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const data = await response.json();
-                const aiReply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-                if (aiReply) {
-                    chatHistory.push({ role: 'model', parts: [{ text: aiReply }] });
-                    appendChatMessage('mitra', aiReply);
-                } else {
-                    appendChatMessage('mitra', "I am here with you, but I had a little trouble processing that moment. Could you tell me a bit more?");
+            const payload = {
+                contents: chatHistory,
+                systemInstruction: {
+                    parts: [{ text: SYSTEM_PROMPT }]
                 }
+            };
 
-            } catch (err) {
-                console.error("Chat error:", err);
-                appendChatMessage('mitra', "I am right here with you. It seems there was a temporary network connection issue to Gemini. Please try again in a moment.");
-            } finally {
-                typingInd.classList.add('hidden');
-                chatWindow.scrollTop = chatWindow.scrollHeight;
+            let aiReply = null;
+            let lastErrorMsg = "";
+
+            for (const model of candidateModels) {
+                try {
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${activeKey}`;
+                    const response = await fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const data = await response.json();
+                    if (data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+                        aiReply = data.candidates[0].content.parts[0].text;
+                        break;
+                    } else if (data?.error?.message) {
+                        lastErrorMsg = data.error.message;
+                    }
+                } catch (err) {
+                    console.warn(`Model ${model} failed, trying next...`, err);
+                }
             }
+
+            typingInd.classList.add('hidden');
+
+            if (aiReply) {
+                chatHistory.push({ role: 'model', parts: [{ text: aiReply }] });
+                appendChatMessage('mitra', aiReply);
+            } else {
+                // Remove unanswered message from history to keep state consistent
+                chatHistory.pop();
+                if (lastErrorMsg.toLowerCase().includes('key') || lastErrorMsg.toLowerCase().includes('auth')) {
+                    appendChatMessage('mitra', "⚠️ **Authentication Issue:** Your API key appears to be invalid or restricted. Please click **Key Settings** above and verify your key from [Google AI Studio](https://aistudio.google.com/app/apikey).");
+                } else {
+                    appendChatMessage('mitra', "I am right here with you, but I had trouble reaching the AI service right now. Please check your internet connection or verify your API Key settings.");
+                }
+            }
+
+            chatWindow.scrollTop = chatWindow.scrollHeight;
         }
 
-        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+        async function fetchWithRetry(url, options, retries = 2, delay = 1000) {
             try {
                 const res = await fetch(url, options);
                 if (!res.ok && res.status >= 500 && retries > 0) {
