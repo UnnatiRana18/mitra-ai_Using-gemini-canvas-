@@ -8,7 +8,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Plus Jakarta Sans & Lora for elegant typography -->
+    <!-- Google Fonts: Plus Jakarta Sans & Lora -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -38,14 +38,7 @@
                             800: '#1a5a53',
                             900: '#1a4b46',
                             950: '#071816',
-                        },
-                        dusky: {
-                            800: '#0f172a',
-                            900: '#090d16',
-                            950: '#04070d',
-                        },
-                        mist: '#818cf8',
-                        roseGlow: '#f43f5e',
+                        }
                     }
                 }
             }
@@ -60,7 +53,6 @@
             overflow-x: hidden;
         }
 
-        /* Subtle Frosted Glassmorphism Cards */
         .glass-panel {
             background: rgba(13, 20, 36, 0.5);
             backdrop-filter: blur(20px);
@@ -109,7 +101,6 @@
             outline: none;
         }
 
-        /* Subtle Floating Keyframe Animations */
         @keyframes float-slow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-12px) rotate(1deg); }
@@ -119,7 +110,6 @@
             animation: float-slow 8s infinite ease-in-out;
         }
 
-        /* Dynamic Breathing Orb Keyframe */
         @keyframes breathe-orb {
             0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(92, 207, 189, 0.2); }
             40% { transform: scale(1.45); box-shadow: 0 0 70px rgba(92, 207, 189, 0.5); }
@@ -130,7 +120,6 @@
             animation: breathe-orb 19s infinite ease-in-out;
         }
 
-        /* Equalizer Bar Animation */
         @keyframes eq-bar {
             0%, 100% { height: 3px; }
             50% { height: 16px; }
@@ -140,34 +129,21 @@
         .eq-active span:nth-child(3) { animation: eq-bar 0.9s infinite ease-in-out 0.2s; }
         .eq-active span:nth-child(4) { animation: eq-bar 0.9s infinite ease-in-out 0.4s; }
 
-        /* Custom Soft Scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(9, 13, 22, 0.5);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(92, 207, 189, 0.4);
-        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(9, 13, 22, 0.5); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(92, 207, 189, 0.4); }
     </style>
 </head>
 <body class="min-h-screen relative selection:bg-serene-500 selection:text-slate-950">
 
-    <!-- Subtle Dynamic Canvas Ambient Background -->
     <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none -z-10"></canvas>
 
-    <!-- Soft Diffused Ambient Light Orbs -->
     <div class="fixed top-12 left-1/3 w-[32rem] h-[32rem] bg-serene-500/10 rounded-full filter blur-[150px] pointer-events-none -z-10 animate-float"></div>
     <div class="fixed bottom-10 right-1/4 w-[36rem] h-[36rem] bg-indigo-500/10 rounded-full filter blur-[160px] pointer-events-none -z-10 animate-float" style="animation-delay: -4s;"></div>
 
     <nav class="sticky top-0 z-50 glass-panel border-b border-white/5 px-4 lg:px-8 py-3.5 backdrop-blur-2xl">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <!-- Brand Logo -->
             <a href="#" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-serene-400/90 to-indigo-400/80 flex items-center justify-center text-slate-950 text-lg shadow-lg shadow-serene-500/20 group-hover:scale-105 transition-transform duration-300">
                     <i class="fa-solid fa-spa"></i>
@@ -180,7 +156,6 @@
                 </div>
             </a>
 
-            <!-- Navigation Links -->
             <div class="hidden md:flex items-center gap-1 bg-slate-900/40 p-1.5 rounded-full border border-white/5 text-xs font-medium">
                 <a href="#about" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">About</a>
                 <a href="#chat" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">AI Friend</a>
@@ -188,7 +163,7 @@
                 <a href="#soundscapes" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">Soundscapes</a>
                 <a href="#mood" class="px-4 py-1.5 rounded-full hover:bg-white/5 text-slate-300 hover:text-white transition">Mood Journal</a>
                 <button onclick="openApiKeyModal()" class="px-4 py-1.5 rounded-full bg-serene-500/20 text-serene-300 hover:bg-serene-500/30 border border-serene-500/30 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-key"></i> <span id="navKeyStatus">API Key</span>
+                    <i class="fa-solid fa-key"></i> <span id="navKeyStatus">Key / Settings</span>
                 </button>
             </div>
         </div>
@@ -196,7 +171,6 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 space-y-24">
 
-        <!-- Hero Header Section -->
         <section class="text-center pt-6 pb-2 relative">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-serene-500/10 border border-serene-500/20 text-serene-300 text-xs font-medium tracking-wide mb-6 backdrop-blur-md">
                 <span class="w-2 h-2 rounded-full bg-serene-400 animate-pulse"></span>
@@ -212,34 +186,30 @@
                 Mitra is your compassionate AI companion. Whenever you feel overwhelmed, anxious, or simply need an empathetic listener, Mitra is here to help you reflect with warmth and care.
             </p>
 
-            <!-- Quick Action Badges -->
             <div class="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto">
                 <span class="glass-card px-4 py-2 rounded-full text-xs font-medium text-slate-300 flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-serene-400"></i> 100% Private & Session-Based
                 </span>
                 <span class="glass-card px-4 py-2 rounded-full text-xs font-medium text-slate-300 flex items-center gap-2">
-                    <i class="fa-solid fa-sparkles text-indigo-400"></i> Powered by Gemini 3 Flash
+                    <i class="fa-solid fa-server text-indigo-400"></i> Powered by Gemini & Vercel
                 </span>
                 <span class="glass-card px-4 py-2 rounded-full text-xs font-medium text-slate-300 flex items-center gap-2">
-                    <i class="fa-solid fa-heart text-rose-300"></i> Friendly Support (Not Medical Therapy)
+                    <i class="fa-solid fa-heart text-rose-300"></i> Compassionate AI Companion
                 </span>
             </div>
         </section>
 
-        <!-- 2. What is Mitra? (About Section) -->
+        <!-- About Section -->
         <section id="about" class="scroll-mt-24">
             <div class="glass-panel rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-white/10">
-                <div class="absolute -right-16 -bottom-16 w-72 h-72 bg-serene-500/10 rounded-full filter blur-3xl pointer-events-none"></div>
-                
                 <div class="max-w-3xl">
                     <h2 class="text-xs font-bold uppercase tracking-widest text-serene-400 mb-2">Meaning & Purpose</h2>
                     <h3 class="text-3xl font-bold text-white mb-4">What does <span class="font-serif italic text-serene-300">Mitra</span> mean?</h3>
                     <p class="text-slate-300 text-base leading-relaxed mb-6">
-                        In Sanskrit and Hindi, <strong class="text-white">Mitra (मित्र)</strong> translates to <em>"Friend"</em> or <em>"Companion"</em>. We designed Mitra as a soft digital haven for those quiet, heavy moments when you need to express your raw thoughts without fear of evaluation or advice overload.
+                        In Sanskrit and Hindi, <strong class="text-white">Mitra (मित्र)</strong> translates to <em>"Friend"</em> or <em>"Companion"</em>. Designed as a digital haven for those quiet, heavy moments when you need to express your raw thoughts without fear of evaluation.
                     </p>
                 </div>
 
-                <!-- 3 Soothing Feature Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
                     <div class="glass-card p-6 rounded-2xl">
                         <div class="w-11 h-11 rounded-xl bg-serene-500/15 text-serene-300 flex items-center justify-center text-lg mb-4 border border-serene-500/20">
@@ -268,10 +238,8 @@
             </div>
         </section>
 
-        <!-- 3. Live Chat with Mitra (Gemini Integration) -->
         <section id="chat" class="scroll-mt-24">
             <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-                <!-- Chat Header Bar -->
                 <div class="p-4 sm:p-6 bg-slate-950/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <div class="relative">
@@ -290,7 +258,7 @@
 
                     <div class="flex items-center gap-2">
                         <button onclick="openApiKeyModal()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-serene-300 hover:bg-serene-500/20 border border-serene-500/30 transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-key"></i> Key Settings
+                            <i class="fa-solid fa-key"></i> Optional Key
                         </button>
                         <button onclick="clearChatHistory()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-slate-300 hover:text-rose-300 hover:bg-rose-500/10 border border-white/10 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-trash-can text-slate-400"></i> Clear Chat
@@ -300,7 +268,6 @@
 
                 <!-- Chat History Container -->
                 <div id="chatWindow" class="h-[450px] sm:h-[480px] p-4 sm:p-6 overflow-y-auto space-y-4 bg-slate-950/30">
-                    <!-- Welcome Message -->
                     <div class="flex gap-3 max-w-2xl">
                         <div class="w-8 h-8 rounded-xl bg-serene-500/20 text-serene-300 flex items-center justify-center text-xs shrink-0 border border-serene-500/30">
                             <i class="fa-solid fa-spa"></i>
@@ -320,7 +287,7 @@
                     <button onclick="sendQuickPrompt('I just need someone to talk to without any judgment.')" class="glass-pill px-3 py-1 rounded-full shrink-0 text-slate-300">"I just need someone to talk to"</button>
                 </div>
 
-                <!-- Active Typing Indicator -->
+                <!-- Typing Indicator -->
                 <div id="typingIndicator" class="hidden px-6 py-2 bg-slate-950/60 text-xs text-serene-300/80 flex items-center gap-2">
                     <i class="fa-solid fa-circle-notch animate-spin text-serene-400"></i>
                     <span>Mitra is reflecting and composing a response...</span>
@@ -348,14 +315,12 @@
             </div>
         </section>
 
-        <!-- 4. Mind-Relaxing Decompression Tab -->
         <section id="games" class="scroll-mt-24">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                 <div>
                     <h2 class="text-xs font-bold uppercase tracking-widest text-serene-400">Mindful Decompression</h2>
                     <h3 class="text-2xl sm:text-3xl font-bold text-white">Interactive Grounding Studio</h3>
                 </div>
-                <!-- Studio Navigation Tabs -->
                 <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/60 p-1.5 rounded-2xl border border-white/10 text-xs font-medium">
                     <button id="tabBreathingBtn" onclick="switchGameTab('breathing')" class="px-3.5 py-1.5 rounded-xl bg-serene-500/20 text-serene-300 border border-serene-500/30 transition">
                         <i class="fa-solid fa-circle-notch mr-1"></i> 4-7-8 Breathing
@@ -375,13 +340,12 @@
                 </div>
             </div>
 
-            <!-- Tab 1: Interactive 4-7-8 Breathing Orb -->
+            <!-- Breathing Orb -->
             <div id="breathingContainer" class="glass-panel rounded-3xl p-8 text-center relative overflow-hidden flex flex-col items-center justify-center min-h-[420px]">
                 <p class="text-xs font-bold uppercase tracking-widest text-serene-400 mb-2">Paced Breathwork</p>
                 <h4 class="text-xl font-bold text-white mb-2">4-7-8 Calming Breath Technique</h4>
                 <p class="text-xs text-slate-400 max-w-md mx-auto mb-8">Follow the expanding and contracting orb to slow your heart rate and ease tension in your body.</p>
 
-                <!-- Breathing Visual Orb -->
                 <div class="relative flex items-center justify-center my-6">
                     <div class="w-36 h-36 rounded-full bg-gradient-to-tr from-serene-400/40 to-indigo-500/40 border border-serene-300/40 breathe-animation flex items-center justify-center">
                         <span id="breathingText" class="text-xs font-bold uppercase tracking-widest text-white drop-shadow">Inhale (4s)</span>
@@ -395,19 +359,13 @@
                 </div>
             </div>
 
-            <!-- Tab 2: Aura Bubble Pop Game -->
+            <!-- Bubble Pop Game -->
             <div id="bubbleContainer" class="hidden glass-panel rounded-3xl p-4 sm:p-6 relative overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-4 text-xs text-slate-300">
-                    <div>
-                        <p><i class="fa-solid fa-hand-pointer text-serene-400 mr-1.5"></i> Tap or click floating aura bubbles to pop tension & release calm affirmations.</p>
-                    </div>
+                    <p><i class="fa-solid fa-hand-pointer text-serene-400 mr-1.5"></i> Tap or click floating aura bubbles to pop tension & release calm affirmations.</p>
                     <div class="flex items-center gap-3">
-                        <span class="glass-card px-3 py-1 rounded-lg border border-white/10 text-serene-300">
-                            Popped: <strong id="bubbleScore" class="text-white">0</strong>
-                        </span>
-                        <button onclick="resetBubbleGame()" class="px-3 py-1.5 rounded-lg glass-card hover:bg-slate-800 text-slate-300 border border-white/10">
-                            <i class="fa-solid fa-rotate-left mr-1"></i> Respawn
-                        </button>
+                        <span class="glass-card px-3 py-1 rounded-lg border border-white/10 text-serene-300">Popped: <strong id="bubbleScore" class="text-white">0</strong></span>
+                        <button onclick="resetBubbleGame()" class="px-3 py-1.5 rounded-lg glass-card hover:bg-slate-800 text-slate-300 border border-white/10"><i class="fa-solid fa-rotate-left mr-1"></i> Respawn</button>
                     </div>
                 </div>
                 <div class="relative w-full h-[380px] sm:h-[420px] rounded-2xl overflow-hidden bg-slate-950/80 border border-white/10">
@@ -415,19 +373,13 @@
                 </div>
             </div>
 
-            <!-- Tab 3: Zen Stone Balance Cairn Game -->
+            <!-- Zen Stone Game -->
             <div id="stoneContainer" class="hidden glass-panel rounded-3xl p-4 sm:p-6 relative overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-4 text-xs text-slate-300">
-                    <div>
-                        <p><i class="fa-solid fa-arrow-down-long text-serene-400 mr-1.5"></i> Click or tap to carefully place river stones into a peaceful balanced cairn tower.</p>
-                    </div>
+                    <p><i class="fa-solid fa-arrow-down-long text-serene-400 mr-1.5"></i> Click or tap to carefully place river stones into a peaceful balanced cairn tower.</p>
                     <div class="flex items-center gap-3">
-                        <span class="glass-card px-3 py-1 rounded-lg border border-white/10 text-serene-300">
-                            Stacked: <strong id="stoneCount" class="text-white">0</strong>
-                        </span>
-                        <button onclick="resetStoneGame()" class="px-3 py-1.5 rounded-lg glass-card hover:bg-slate-800 text-slate-300 border border-white/10">
-                            <i class="fa-solid fa-rotate-left mr-1"></i> Rebuild Cairn
-                        </button>
+                        <span class="glass-card px-3 py-1 rounded-lg border border-white/10 text-serene-300">Stacked: <strong id="stoneCount" class="text-white">0</strong></span>
+                        <button onclick="resetStoneGame()" class="px-3 py-1.5 rounded-lg glass-card hover:bg-slate-800 text-slate-300 border border-white/10"><i class="fa-solid fa-rotate-left mr-1"></i> Rebuild Cairn</button>
                     </div>
                 </div>
                 <div class="relative w-full h-[380px] sm:h-[420px] rounded-2xl overflow-hidden bg-slate-950/80 border border-white/10">
@@ -435,20 +387,18 @@
                 </div>
             </div>
 
-            <!-- Tab 4: Wave Silk Canvas -->
+            <!-- Wave Silk -->
             <div id="silkContainer" class="hidden glass-panel rounded-3xl p-4 sm:p-6 relative overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-4 text-xs text-slate-300">
                     <p><i class="fa-solid fa-hand-pointer text-serene-400 mr-1.5"></i> Drag mouse or touch to weave soothing ambient silk ribbons.</p>
-                    <button onclick="clearSilkCanvas()" class="px-3 py-1.5 rounded-lg glass-card hover:bg-slate-800 text-slate-300 border border-white/10">
-                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset Canvas
-                    </button>
+                    <button onclick="clearSilkCanvas()" class="px-3 py-1.5 rounded-lg glass-card hover:bg-slate-800 text-slate-300 border border-white/10"><i class="fa-solid fa-rotate-left mr-1"></i> Reset Canvas</button>
                 </div>
                 <div class="relative w-full h-[380px] sm:h-[420px] rounded-2xl overflow-hidden bg-slate-950/80 border border-white/10">
                     <canvas id="silkCanvas" class="w-full h-full cursor-crosshair"></canvas>
                 </div>
             </div>
 
-            <!-- Tab 5: Mindful Coloring Canvas -->
+            <!-- Mindful Sketch -->
             <div id="doodleContainer" class="hidden glass-panel rounded-3xl p-4 sm:p-6 relative overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-4 text-xs text-slate-300">
                     <div class="flex items-center gap-2">
@@ -467,9 +417,7 @@
                             <span class="text-slate-400">Brush Size:</span>
                             <input type="range" id="doodleSize" min="2" max="36" value="10" class="w-20 accent-serene-400">
                         </div>
-                        <button onclick="clearDoodleCanvas()" class="px-3 py-1.5 rounded-lg glass-card hover:bg-slate-800 text-slate-300 border border-white/10">
-                            <i class="fa-solid fa-eraser mr-1"></i> Erase
-                        </button>
+                        <button onclick="clearDoodleCanvas()" class="px-3 py-1.5 rounded-lg glass-card hover:bg-slate-800 text-slate-300 border border-white/10"><i class="fa-solid fa-eraser mr-1"></i> Erase</button>
                     </div>
                 </div>
 
@@ -479,7 +427,6 @@
             </div>
         </section>
 
-        <!-- 5. Procedural Web Audio Soundscapes -->
         <section id="soundscapes" class="scroll-mt-24">
             <div class="mb-6">
                 <h2 class="text-xs font-bold uppercase tracking-widest text-serene-400">Synthetic Web Audio</h2>
@@ -488,7 +435,6 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Sound 1: Soft Rain -->
                 <div class="glass-card p-6 rounded-3xl flex flex-col justify-between border border-white/10">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -505,7 +451,6 @@
                         <h4 class="text-base font-bold text-white mb-1">Soft Rainfall</h4>
                         <p class="text-xs text-slate-400 mb-4 leading-relaxed">Filtered pink noise simulating steady rain droplets.</p>
                     </div>
-
                     <div class="space-y-3 pt-3 border-t border-white/10">
                         <button id="btnSoundRain" onclick="toggleSoundscape('rain')" class="w-full py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center justify-center gap-2 transition">
                             <i class="fa-solid fa-play text-xs"></i> Play Rain
@@ -517,7 +462,6 @@
                     </div>
                 </div>
 
-                <!-- Sound 2: Ocean Waves -->
                 <div class="glass-card p-6 rounded-3xl flex flex-col justify-between border border-white/10">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -534,7 +478,6 @@
                         <h4 class="text-base font-bold text-white mb-1">Ocean Swells</h4>
                         <p class="text-xs text-slate-400 mb-4 leading-relaxed">Rhythmic oscillating swell mimicking ocean tides.</p>
                     </div>
-
                     <div class="space-y-3 pt-3 border-t border-white/10">
                         <button id="btnSoundWaves" onclick="toggleSoundscape('waves')" class="w-full py-2 rounded-xl bg-serene-500/20 hover:bg-serene-500/30 text-serene-300 border border-serene-500/30 text-xs font-bold flex items-center justify-center gap-2 transition">
                             <i class="fa-solid fa-play text-xs"></i> Play Waves
@@ -546,7 +489,6 @@
                     </div>
                 </div>
 
-                <!-- Sound 3: Alpha Binaural Beats -->
                 <div class="glass-card p-6 rounded-3xl flex flex-col justify-between border border-white/10">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -563,7 +505,6 @@
                         <h4 class="text-base font-bold text-white mb-1">Alpha Beats (10Hz)</h4>
                         <p class="text-xs text-slate-400 mb-4 leading-relaxed">Stereo binaural frequency to soothe anxious brain waves.</p>
                     </div>
-
                     <div class="space-y-3 pt-3 border-t border-white/10">
                         <button id="btnSoundBinaural" onclick="toggleSoundscape('binaural')" class="w-full py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center justify-center gap-2 transition">
                             <i class="fa-solid fa-play text-xs"></i> Play Alpha
@@ -575,7 +516,6 @@
                     </div>
                 </div>
 
-                <!-- Sound 4: Forest Wind -->
                 <div class="glass-card p-6 rounded-3xl flex flex-col justify-between border border-white/10">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -592,7 +532,6 @@
                         <h4 class="text-base font-bold text-white mb-1">Forest Breeze</h4>
                         <p class="text-xs text-slate-400 mb-4 leading-relaxed">Low-frequency resonant wind for deep breathing.</p>
                     </div>
-
                     <div class="space-y-3 pt-3 border-t border-white/10">
                         <button id="btnSoundWind" onclick="toggleSoundscape('wind')" class="w-full py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center justify-center gap-2 transition">
                             <i class="fa-solid fa-play text-xs"></i> Play Wind
@@ -606,7 +545,6 @@
             </div>
         </section>
 
-        <!-- 6. Daily Mood Check-In & Journal -->
         <section id="mood" class="scroll-mt-24">
             <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10">
                 <div class="max-w-2xl mb-8">
@@ -615,35 +553,29 @@
                     <p class="text-slate-300 text-xs sm:text-sm mt-1">Select your predominant mood to receive a gentle reflection guidance prompt.</p>
                 </div>
 
-                <!-- Soothing Mood Buttons Grid -->
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8">
                     <button onclick="selectMood('Serene', '😌', 'Cherish this calm space. What brought you quiet peace today?')" class="glass-card p-4 rounded-2xl text-center hover:scale-105 border border-white/10 focus:border-serene-400 transition">
                         <span class="text-2xl block mb-2">😌</span>
                         <span class="text-xs font-semibold text-white block">Serene</span>
                     </button>
-
                     <button onclick="selectMood('Anxious', '😰', 'Focus on 3 things around you, 2 textures you can feel, and 1 sound you hear.')" class="glass-card p-4 rounded-2xl text-center hover:scale-105 border border-white/10 focus:border-amber-400 transition">
                         <span class="text-2xl block mb-2">😰</span>
                         <span class="text-xs font-semibold text-white block">Anxious</span>
                     </button>
-
                     <button onclick="selectMood('Overwhelmed', '🤯', 'Pause. You do not have to solve everything today—step back for just this moment.')" class="glass-card p-4 rounded-2xl text-center hover:scale-105 border border-white/10 focus:border-rose-400 transition">
                         <span class="text-2xl block mb-2">🤯</span>
                         <span class="text-xs font-semibold text-white block">Overwhelmed</span>
                     </button>
-
                     <button onclick="selectMood('Hopeful', '✨', 'What is one tiny ray of light or step forward that excites your spirit?')" class="glass-card p-4 rounded-2xl text-center hover:scale-105 border border-white/10 focus:border-indigo-400 transition">
                         <span class="text-2xl block mb-2">✨</span>
                         <span class="text-xs font-semibold text-white block">Hopeful</span>
                     </button>
-
                     <button onclick="selectMood('Weary', '🥱', 'Give yourself permission to slow down. You have carried a lot today.')" class="glass-card p-4 rounded-2xl text-center hover:scale-105 border border-white/10 focus:border-slate-400 transition">
                         <span class="text-2xl block mb-2">🥱</span>
                         <span class="text-xs font-semibold text-white block">Weary</span>
                     </button>
                 </div>
 
-                <!-- Dynamic Mood Reflection Form -->
                 <div id="reflectionBox" class="hidden glass-card p-6 rounded-2xl border border-serene-500/30 space-y-4">
                     <div class="flex items-center gap-3">
                         <span id="selectedMoodEmoji" class="text-3xl"></span>
@@ -652,21 +584,16 @@
                             <p id="moodReflectionPrompt" class="text-xs text-slate-300 italic"></p>
                         </div>
                     </div>
-
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 mb-2">Short Reflection Note (Optional):</label>
                         <textarea id="moodJournalNote" rows="2" placeholder="Write a thought or two about what is on your mind..." class="w-full glass-input rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none"></textarea>
                     </div>
-
                     <div class="flex items-center justify-between pt-1">
                         <span class="text-[11px] text-slate-400">Stored locally on your browser</span>
-                        <button onclick="saveMoodEntry()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-serene-400 to-serene-600 text-slate-950 font-bold text-xs transition">
-                            Save Entry
-                        </button>
+                        <button onclick="saveMoodEntry()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-serene-400 to-serene-600 text-slate-950 font-bold text-xs transition">Save Entry</button>
                     </div>
                 </div>
 
-                <!-- Saved Mood Logs -->
                 <div class="mt-8 pt-6 border-t border-white/10">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Recent Reflection History</h4>
                     <div id="moodHistoryList" class="flex flex-wrap gap-2 text-xs">
@@ -676,7 +603,6 @@
             </div>
         </section>
 
-        <!-- 7. Safety & Crisis Notice -->
         <footer class="glass-panel rounded-3xl p-8 border border-rose-500/20 relative overflow-hidden">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div class="space-y-2 max-w-2xl">
@@ -700,14 +626,6 @@
                     <i class="fa-solid fa-arrow-up-right-from-square"></i> Global Helplines
                 </a>
             </div>
-
-            <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-spa text-serene-400"></i>
-                    <span>Mitra Mental Well-being • Built for calm & empathy</span>
-                </div>
-                <span>Session logs remain strictly private on local storage.</span>
-            </div>
         </footer>
 
     </main>
@@ -718,20 +636,20 @@
         <span id="toastMsg">Action completed</span>
     </div>
 
-    <!-- API Key Modal -->
+    <!-- API Key Modal (For local testing without Vercel) -->
     <div id="apiKeyModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
         <div class="glass-panel max-w-md w-full rounded-3xl p-6 border border-serene-500/30 space-y-4 shadow-2xl relative">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2 text-serene-300 font-bold text-base">
                     <i class="fa-solid fa-key"></i>
-                    <span>Set Google Gemini API Key</span>
+                    <span>Gemini API Key (Optional)</span>
                 </div>
                 <button onclick="closeApiKeyModal()" class="text-slate-400 hover:text-white p-1">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">
-                To connect Mitra with Gemini AI on GitHub Pages or custom domains, enter your free API key from Google AI Studio. It will be stored safely in your local browser storage.
+                When hosted on Vercel, Mitra works automatically via environment variables! If running locally or on static hosts, enter your key below.
             </p>
             <div>
                 <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">Gemini API Key:</label>
@@ -750,21 +668,15 @@
     </div>
 
     <script>
-        // State Management
-        const GEMINI_API_KEY = ""; // Optional fallback key string
         let chatHistory = [];
         let currentSelectedMood = null;
 
-        // Retrieve active API Key from localStorage or constant
         function getActiveApiKey() {
-            const stored = localStorage.getItem('mitra_gemini_api_key');
-            return stored ? stored.trim() : GEMINI_API_KEY;
+            return localStorage.getItem('mitra_gemini_api_key') || "";
         }
 
-        // Modal Controls
         function openApiKeyModal() {
-            const key = getActiveApiKey();
-            document.getElementById('modalApiKeyInput').value = key || '';
+            document.getElementById('modalApiKeyInput').value = getActiveApiKey();
             document.getElementById('apiKeyModal').classList.remove('hidden');
         }
 
@@ -776,7 +688,7 @@
             const inputVal = document.getElementById('modalApiKeyInput').value.trim();
             if (inputVal) {
                 localStorage.setItem('mitra_gemini_api_key', inputVal);
-                showToast('API Key saved to local browser storage!');
+                showToast('API Key saved to browser!');
             } else {
                 localStorage.removeItem('mitra_gemini_api_key');
                 showToast('API Key cleared.');
@@ -797,11 +709,10 @@
             const statusEl = document.getElementById('navKeyStatus');
             const key = getActiveApiKey();
             if (statusEl) {
-                statusEl.textContent = key ? "Key Set ✓" : "API Key";
+                statusEl.textContent = key ? "Key Set ✓" : "Key / Settings";
             }
         }
 
-        // Initialize on Load
         window.addEventListener('DOMContentLoaded', () => {
             initBackgroundCanvas();
             initBubbleGame();
@@ -813,7 +724,6 @@
             updateApiKeyUI();
         });
 
-        // Toast Message Utility
         function showToast(msg) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toastMsg');
@@ -826,7 +736,6 @@
             }, 3000);
         }
 
-        // Ambient Dynamic Floating Particle Canvas Background
         function initBackgroundCanvas() {
             const canvas = document.getElementById('bgCanvas');
             const ctx = canvas.getContext('2d');
@@ -888,7 +797,6 @@
             animate();
         }
 
-        // --- System Prompt Definition ---
         const SYSTEM_PROMPT = `You are "Mitra" (meaning "friend" in Sanskrit/Hindi) — a compassionate, warm, deeply empathetic, and supportive AI companion designed for mental well-being and safe emotional expression.
 
 Guiding Principles:
@@ -896,29 +804,18 @@ Guiding Principles:
 2. Maintain a soothing, non-judgmental, non-clinical tone.
 3. Validate the user's emotional experience first before offering gentle grounding thoughts or open reflection questions.
 4. Keep responses warm and clear (1 to 3 soft paragraphs).
-5. SAFETY: You are an empathetic AI companion, not a licensed therapist or crisis response center. If the user expresses self-harm, suicide, or severe crisis, offer immediate caring words and gently direct them to professional helplines (such as 988 or local crisis support).`;
+5. SAFETY: You are an empathetic AI companion, not a licensed therapist or crisis response center. If the user expresses self-harm, suicide, or severe crisis, offer immediate caring words and gently direct them to professional helplines.`;
 
-        // Send Quick Prompt Pills
         function sendQuickPrompt(promptText) {
             document.getElementById('chatInput').value = promptText;
             handleChatSubmit(new Event('submit'));
         }
 
-        // Handle Chat Submission
         async function handleChatSubmit(e) {
             e.preventDefault();
             const inputEl = document.getElementById('chatInput');
             const message = inputEl.value.trim();
             if (!message) return;
-
-            const activeKey = getActiveApiKey();
-            if (!activeKey) {
-                appendChatMessage('user', message);
-                inputEl.value = '';
-                appendChatMessage('mitra', "🔑 **API Key Required:** To chat on GitHub Pages or custom domains, please click **'Key Settings'** or **'API Key'** in the top bar and enter your free key from [Google AI Studio](https://aistudio.google.com/app/apikey).");
-                openApiKeyModal();
-                return;
-            }
 
             appendChatMessage('user', message);
             inputEl.value = '';
@@ -929,44 +826,61 @@ Guiding Principles:
             const chatWindow = document.getElementById('chatWindow');
             chatWindow.scrollTop = chatWindow.scrollHeight;
 
-            // Supported standard model endpoints to try in order
-            const candidateModels = [
-                'gemini-1.5-flash',
-                'gemini-2.0-flash',
-                'gemini-1.5-pro'
-            ];
-
             chatHistory.push({ role: 'user', parts: [{ text: message }] });
 
             const payload = {
                 contents: chatHistory,
-                systemInstruction: {
-                    parts: [{ text: SYSTEM_PROMPT }]
-                }
+                systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] }
             };
 
             let aiReply = null;
             let lastErrorMsg = "";
 
-            for (const model of candidateModels) {
-                try {
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${activeKey}`;
-                    const response = await fetchWithRetry(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
+            // Strategy 1: Call Vercel Serverless Function `/api/chat`
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
 
+                if (response.ok) {
                     const data = await response.json();
                     if (data?.candidates?.[0]?.content?.parts?.[0]?.text) {
                         aiReply = data.candidates[0].content.parts[0].text;
-                        break;
-                    } else if (data?.error?.message) {
-                        lastErrorMsg = data.error.message;
-                        console.warn(`Gemini API Error (${model}):`, data.error.message);
                     }
-                } catch (err) {
-                    console.warn(`Model ${model} failed, trying next...`, err);
+                } else {
+                    const errData = await response.json();
+                    lastErrorMsg = errData?.error?.message || "Vercel backend returned an error.";
+                }
+            } catch (backendErr) {
+                console.log("Vercel route unavailable, falling back to direct API call...", backendErr);
+            }
+
+            // Strategy 2: Direct Gemini API fallback (if running locally or user set localStorage key)
+            if (!aiReply) {
+                const localKey = getActiveApiKey();
+                if (localKey) {
+                    const candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+                    for (const model of candidateModels) {
+                        try {
+                            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${localKey}`;
+                            const res = await fetch(apiUrl, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(payload)
+                            });
+                            const data = await res.json();
+                            if (data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+                                aiReply = data.candidates[0].content.parts[0].text;
+                                break;
+                            } else if (data?.error?.message) {
+                                lastErrorMsg = data.error.message;
+                            }
+                        } catch (err) {
+                            lastErrorMsg = err.message;
+                        }
+                    }
                 }
             }
 
@@ -976,33 +890,15 @@ Guiding Principles:
                 chatHistory.push({ role: 'model', parts: [{ text: aiReply }] });
                 appendChatMessage('mitra', aiReply);
             } else {
-                // Remove unanswered message from history to keep state consistent
                 chatHistory.pop();
                 if (lastErrorMsg) {
-                    appendChatMessage('mitra', `⚠️ **API Error Details:** ${escapeHtml(lastErrorMsg)}\n\nPlease click **Key Settings** above and verify your key from [Google AI Studio](https://aistudio.google.com/app/apikey).`);
+                    appendChatMessage('mitra', `⚠️ **Backend Info:** ${escapeHtml(lastErrorMsg)}\n\nIf you are deploying on Vercel, please check that \`GEMINI_API_KEY\` is added in your **Vercel Project Settings -> Environment Variables**.`);
                 } else {
-                    appendChatMessage('mitra', "I am right here with you, but I had trouble reaching the AI service right now. Please check your internet connection or verify your API Key settings.");
+                    appendChatMessage('mitra', "I am right here with you, but I had trouble reaching the server. Please ensure `GEMINI_API_KEY` is added to your Vercel Environment Variables.");
                 }
             }
 
             chatWindow.scrollTop = chatWindow.scrollHeight;
-        }
-
-        async function fetchWithRetry(url, options, retries = 2, delay = 1000) {
-            try {
-                const res = await fetch(url, options);
-                if (!res.ok && res.status >= 500 && retries > 0) {
-                    await new Promise(r => setTimeout(r, delay));
-                    return fetchWithRetry(url, options, retries - 1, delay * 2);
-                }
-                return res;
-            } catch (err) {
-                if (retries > 0) {
-                    await new Promise(r => setTimeout(r, delay));
-                    return fetchWithRetry(url, options, retries - 1, delay * 2);
-                }
-                throw err;
-            }
         }
 
         function appendChatMessage(sender, text) {
@@ -1061,7 +957,7 @@ Guiding Principles:
             return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>');
         }
 
-        // --- Game / Studio Navigation ---
+        // --- Game Navigation ---
         function switchGameTab(tab) {
             const breathingCon = document.getElementById('breathingContainer');
             const bubbleCon = document.getElementById('bubbleContainer');
@@ -1112,23 +1008,17 @@ Guiding Principles:
             }
         }
 
-        // --- 4-7-8 Breathing Orb Logic ---
         function initBreathingTimer() {
             const textEl = document.getElementById('breathingText');
             if (!textEl) return;
-
             setInterval(() => {
                 textEl.textContent = "Inhale (4s)";
-                setTimeout(() => {
-                    textEl.textContent = "Hold (7s)";
-                }, 4000);
-                setTimeout(() => {
-                    textEl.textContent = "Exhale (8s)";
-                }, 11000);
+                setTimeout(() => { textEl.textContent = "Hold (7s)"; }, 4000);
+                setTimeout(() => { textEl.textContent = "Exhale (8s)"; }, 11000);
             }, 19000);
         }
 
-        // --- Aura Bubble Pop Game Logic ---
+        // --- Aura Bubble Pop Game ---
         let bubbleCanvas, bubbleCtx;
         let bubbles = [];
         let bubblePopParticles = [];
@@ -1152,7 +1042,6 @@ Guiding Principles:
                 if (!bubbleCanvas.classList.contains('hidden') && bubbleCanvas.offsetWidth > 0) {
                     bubbleCtx.clearRect(0, 0, bubbleCanvas.width, bubbleCanvas.height);
 
-                    // Update & draw bubbles
                     for (let i = bubbles.length - 1; i >= 0; i--) {
                         let b = bubbles[i];
                         b.y -= b.speed;
@@ -1176,7 +1065,6 @@ Guiding Principles:
                         bubbleCtx.stroke();
                     }
 
-                    // Render explosion particles
                     for (let i = bubblePopParticles.length - 1; i >= 0; i--) {
                         let p = bubblePopParticles[i];
                         p.x += p.vx;
@@ -1192,7 +1080,6 @@ Guiding Principles:
                         bubbleCtx.fill();
                     }
 
-                    // Render floating affirmation words
                     for (let i = floatingWords.length - 1; i >= 0; i--) {
                         let w = floatingWords[i];
                         w.y -= 0.8;
@@ -1235,7 +1122,7 @@ Guiding Principles:
                 y: bubbleCanvas.height + Math.random() * 200,
                 radius: Math.random() * 18 + 18,
                 speed: Math.random() * 0.7 + 0.5,
-                hue: Math.floor(Math.random() * 120 + 150) // serene teals and purples
+                hue: Math.floor(Math.random() * 120 + 150)
             };
         }
 
@@ -1248,12 +1135,10 @@ Guiding Principles:
                 let b = bubbles[i];
                 let dist = Math.hypot(clickX - b.x, clickY - b.y);
                 if (dist <= b.radius) {
-                    // Pop bubble
                     poppedCount++;
                     document.getElementById('bubbleScore').textContent = poppedCount;
                     playPopSound();
 
-                    // Create particles
                     for (let p = 0; p < 10; p++) {
                         let angle = Math.random() * Math.PI * 2;
                         let spd = Math.random() * 3 + 1;
@@ -1267,18 +1152,16 @@ Guiding Principles:
                         });
                     }
 
-                    // Add floating word
                     const word = affirmationWords[Math.floor(Math.random() * affirmationWords.length)];
                     floatingWords.push({ x: b.x, y: b.y, text: word, alpha: 1 });
 
-                    // Respawn bubble at bottom
                     bubbles[i] = createRandomBubble();
                     break;
                 }
             }
         }
 
-        // --- Zen Stone Balance Cairn Game Logic ---
+        // --- Zen Stone Balance Game ---
         let stoneCanvas, stoneCtx;
         let stackedStones = [];
         let currentHoverStone = null;
@@ -1302,19 +1185,16 @@ Guiding Principles:
                     const centerX = stoneCanvas.width / 2;
                     const baseY = stoneCanvas.height - 40;
 
-                    // Draw serene wooden base pedestal
                     stoneCtx.fillStyle = "rgba(30, 41, 59, 0.8)";
                     stoneCtx.fillRect(centerX - 120, baseY, 240, 14);
                     stoneCtx.strokeStyle = "rgba(92, 207, 189, 0.4)";
                     stoneCtx.strokeRect(centerX - 120, baseY, 240, 14);
 
-                    // Draw stacked stones
                     for (let i = 0; i < stackedStones.length; i++) {
                         let s = stackedStones[i];
                         drawRiverStone(s.x, s.y, s.rw, s.rh, s.hue, s.label);
                     }
 
-                    // Draw current stone shadow/preview
                     if (currentHoverStone) {
                         let topY = stackedStones.length > 0 ? stackedStones[stackedStones.length - 1].y - stackedStones[stackedStones.length - 1].rh : baseY;
                         drawRiverStone(currentHoverStone.x, topY - currentHoverStone.rh, currentHoverStone.rw, currentHoverStone.rh, currentHoverStone.hue, "Place", 0.4);
@@ -1426,7 +1306,7 @@ Guiding Principles:
             silkCanvas.addEventListener('mousemove', drawSilk);
             window.addEventListener('mouseup', endSilk);
 
-            silkCanvas.addEventListener('touchstart', (e) => { startSilk(e.touches[0]); });
+            silkCanvas.addEventListener('touchstart', (e) => startSilk(e.touches[0]));
             silkCanvas.addEventListener('touchmove', (e) => { drawSilk(e.touches[0]); e.preventDefault(); });
             window.addEventListener('touchend', endSilk);
 
@@ -1485,7 +1365,7 @@ Guiding Principles:
         function endSilk() { isDrawingSilk = false; }
         function clearSilkCanvas() { silkCtx.clearRect(0, 0, silkCanvas.width, silkCanvas.height); }
 
-        // --- Mindful Sketch Canvas ---
+        // --- Mindful Sketch ---
         let doodleCanvas, doodleCtx;
         let isDrawingDoodle = false;
         let currentDoodleColor = '#5ccfbd';
@@ -1538,17 +1418,13 @@ Guiding Principles:
         function endDoodle() { isDrawingDoodle = false; }
         function clearDoodleCanvas() { doodleCtx.clearRect(0, 0, doodleCanvas.width, doodleCanvas.height); }
 
-        // --- Web Audio Synthetic Sound Engine ---
+        // --- Web Audio Engine ---
         let audioCtx = null;
         const activeSounds = {};
 
         function getAudioContext() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
             return audioCtx;
         }
 
@@ -1719,7 +1595,7 @@ Guiding Principles:
             };
         }
 
-        // --- Mood Tracker Logic ---
+        // --- Mood Tracker ---
         function selectMood(moodName, emoji, promptText) {
             currentSelectedMood = { name: moodName, emoji, promptText };
 
